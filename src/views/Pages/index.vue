@@ -50,12 +50,14 @@ const GotoPage = (page) => {
 <style lang="scss" scoped>
 .pages {
   width: 100vw;
+  height: 100vh;
   min-height: 100vh;
   z-index: 10;
   background-color: #fafafa;
   transform-origin: top left;
   transition: transform 0.4s linear;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 
   .circle-container {
     z-index: 5;

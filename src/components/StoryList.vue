@@ -9,16 +9,19 @@
           <!-- 内部滚动容器，添加 key 以重置动画，动态设置动画时长 -->
           <div class="left-image-scroll" 
                :key="'left-scroll-' + index + '-' + animationKey"
-               :style="{ animationDuration: (item.images.length * 5) + 's' }">
+               :style="{
+                 animationDuration: (item.images.length * 5) + 's',
+                 height: ((item.images.length + 1) * 100) + 'vh'
+               }">
             <!-- 使用 images 数组中的图片 -->
             <div v-for="(imgUrl, imgIndex) in item.images" 
                  :key="'left-img-' + index + '-' + imgIndex"
-                 class="left-image" 
-                 :style="{ backgroundImage: `url('${imgUrl}')` }">
+                 class="left-image">
+              <img :src="imgUrl" alt="" loading="lazy" draggable="false">
             </div>
             <!-- 添加第一张图片的副本用于无缝循环 -->
-            <div class="left-image" 
-                 :style="{ backgroundImage: `url('${item.images[0]}')` }">
+            <div class="left-image">
+              <img :src="item.images[0]" alt="" loading="lazy" draggable="false">
             </div>
           </div>
         </div>
@@ -44,16 +47,19 @@
           <!-- 内部滚动容器，添加 key 以重置动画，动态设置动画时长 -->
           <div class="portrait-image-scroll" 
                :key="'portrait-scroll-' + index + '-' + animationKey"
-               :style="{ animationDuration: (item.images.length * 5) + 's' }">
+               :style="{
+                 animationDuration: (item.images.length * 5) + 's',
+                 width: ((item.images.length + 1) * 100) + 'vw'
+               }">
             <!-- 使用 images 数组中的图片 -->
             <div v-for="(imgUrl, imgIndex) in item.images" 
                  :key="'portrait-img-' + index + '-' + imgIndex"
-                 class="portrait-image" 
-                 :style="{ backgroundImage: `url('${imgUrl}')` }">
+                 class="portrait-image">
+              <img :src="imgUrl" alt="" loading="lazy" draggable="false">
             </div>
             <!-- 添加第一张图片的副本用于无缝循环 -->
-            <div class="portrait-image" 
-                 :style="{ backgroundImage: `url('${item.images[0]}')` }">
+            <div class="portrait-image">
+              <img :src="item.images[0]" alt="" loading="lazy" draggable="false">
             </div>
           </div>
         </div>
@@ -198,6 +204,7 @@ onUnmounted(() => {
   .left-image-scroll {
     display: flex;
     flex-direction: column;
+    width: 100%;
     animation: scrollImagesVertical 15s linear infinite;
     /* 动画时长通过内联样式动态设置 */
   }
@@ -207,9 +214,15 @@ onUnmounted(() => {
     height: 100vh;
     flex-shrink: 0;
     position: relative;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center center;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
     
     /* 胶卷框效果 - 完整胶卷图片覆盖在上层 */
     &::after {
@@ -292,6 +305,7 @@ onUnmounted(() => {
     .portrait-image-scroll {
       display: flex;
       flex-direction: row;
+      height: 100%;
       animation: scrollImages 15s linear infinite;
       /* 动画时长通过内联样式动态设置 */
     }
@@ -301,18 +315,23 @@ onUnmounted(() => {
       height: 40vh;
       flex-shrink: 0;
       position: relative;
-      background-repeat: no-repeat;
-      background-size: cover;
-      background-position: center center;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
       
       /* 胶卷框效果 - 完整胶卷图片覆盖在上层 */
       &::after {
         content: '';
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
         background-image: url('/src/assets/img/story/film1.png');
         background-size: 100% 100%;
         background-repeat: no-repeat;
@@ -343,7 +362,7 @@ onUnmounted(() => {
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 40px 20px;
+      padding: 40px 20px 80px;
       box-sizing: border-box;
 
       /* 自定义滚动条 */

@@ -5,8 +5,8 @@
       v-for="(item, index) in props.content"
       @click="show(index)"
       :class="{ 'active': item.actived }"
-      :style="{ backgroundImage: `url(${item.url})` }"
     >
+      <img :src="item.url" alt="" loading="lazy" draggable="false">
       <h3>{{ item.title }}</h3>
     </div>
   </div>
@@ -51,14 +51,11 @@ const show = (index) => {
     object-fit: cover;
     vertical-align: bottom;
     transition: all 2.5s linear;
-    filter: blur(2px); // 毛玻璃效果
+    filter: blur(2px);
   }
 }
 
 .panel {
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
   height: 80%;
   border-radius: 50px;
   color: #fff;
@@ -67,6 +64,18 @@ const show = (index) => {
   margin: 50px 10px;
   position: relative;
   transition: all 700ms ease-in;
+  overflow: hidden;
+}
+
+.panel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: filter 300ms ease;
+  filter: blur(1.5px);
 }
 
 .panel h3 {
@@ -76,10 +85,15 @@ const show = (index) => {
   left: 20px;
   margin: 0;
   opacity: 0;
+  z-index: 2;
 }
 
 .panel.active {
   flex: 50%;
+}
+
+.panel.active img {
+  filter: none;
 }
 
 .panel.active h3 {

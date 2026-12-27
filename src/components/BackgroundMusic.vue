@@ -1,7 +1,7 @@
 <template>
   <!-- BGM -->
   <n-icon class="musicplay" :component='MusicalNotes' size="28" color="#e6695b" @click="musicPlay()"></n-icon>
-  <audio id="bgm" src="./1.mp3" autoplay="autoplay" loop="loop" preload="preload"></audio>
+  <audio id="bgm" src="./1.mp3" autoplay="autoplay" loop preload="metadata"></audio>
 </template>
 
 <script setup>
