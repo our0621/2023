@@ -10,7 +10,7 @@
           <div class="left-image-scroll" 
                :key="'left-scroll-' + index + '-' + animationKey"
                :style="{
-                 animationDuration: (item.images.length * 5) + 's',
+                 animationDuration: (item.images.length * 6) + 's',
                  height: ((item.images.length + 1) * 100) + 'vh'
                }">
             <!-- 使用 images 数组中的图片 -->
@@ -48,7 +48,7 @@
           <div class="portrait-image-scroll" 
                :key="'portrait-scroll-' + index + '-' + animationKey"
                :style="{
-                 animationDuration: (item.images.length * 5) + 's',
+                 animationDuration: (item.images.length * 8) + 's',
                  width: ((item.images.length + 1) * 100) + 'vw'
                }">
             <!-- 使用 images 数组中的图片 -->

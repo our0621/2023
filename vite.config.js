@@ -7,7 +7,7 @@ export default defineConfig({
     vue(),
   ],
 
-  base: "/0621/", //设置为相对路径
+  base: "./",
 
   publicDir: 'public',
 
